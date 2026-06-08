@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India — Honors Final Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #fffbf4;
+    --parchment: #f7ede2;
+    --terracotta: #ff9933;
+    --terracotta-light: #ffb366;
+    --gold: #138808;
+    --gold-light: #22b111;
+    --lapis: #000080;
+    --lapis-mid: #0000a3;
+    --lapis-light: #3333ff;
+    --ink: #1a0f00;
+    --ink-light: #4d2e00;
+    --crimson: #8b0000;
+    --border: #e6ccb2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--sand); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; line-height: 1.75; }
+  .hero { background: var(--lapis); color: var(--sand); padding: 60px 40px 50px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,153,51,0.07) 20px, rgba(255,153,51,0.07) 21px); }
+  .hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 14px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; line-height: 1.1; color: #fff; position: relative; }
+  .hero h1 span { color: var(--terracotta-light); }
+  .hero-sub { font-family: 'Source Serif 4', serif; font-style: italic; font-size: 1.05rem; color: #ccdcf2; margin-top: 16px; position: relative; }
+  .hero-mods { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; position: relative; }
+  .mod-pill { background: rgba(255,153,51,0.18); border: 1px solid var(--terracotta); color: var(--terracotta-light); font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; padding: 5px 14px; border-radius: 100px; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+  .mod-pill:hover { background: var(--terracotta); color: var(--lapis); }
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+  .module { margin-top: 52px; }
+  .module-header { display: flex; align-items: baseline; gap: 16px; border-bottom: 2px solid var(--terracotta); padding-bottom: 10px; margin-bottom: 28px; }
+  .module-num { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; color: var(--terracotta); text-transform: uppercase; white-space: nowrap; }
+  .module-title { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 700; color: var(--lapis); line-height: 1.2; }
+  .module-importance { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; white-space: nowrap; }
+  .imp-very { background: #fff0e0; color: var(--ink-light); border: 1px solid var(--terracotta); }
+  .imp-important { background: #e0e0ff; color: var(--lapis); border: 1px solid var(--border); }
+  .topic { background: #fff; border: 1px solid var(--border); border-radius: 4px; margin-bottom: 16px; overflow: hidden; transition: box-shadow 0.2s; }
+  .topic:hover { box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+  .topic-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; cursor: pointer; user-select: none; background: var(--parchment); gap: 12px; }
+  .topic-header:hover { background: #ede2d4; }
+  .topic-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem; color: var(--ink); flex: 1; }
+  .topic-toggle { font-size: 1.1rem; color: var(--terracotta); transition: transform 0.25s; flex-shrink: 0; }
+  .topic.open .topic-toggle { transform: rotate(180deg); }
+  .topic-body { display: none; padding: 20px 24px 22px; border-top: 1px solid var(--border); }
+  .topic.open .topic-body { display: block; }
+  p { margin-bottom: 1em; }
+  p:last-child { margin-bottom: 0; }
+  .term-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .term-card { background: var(--sand); border: 1px solid var(--border); border-radius: 4px; padding: 12px 14px; }
+  .term-name { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 500; color: var(--gold); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .term-def { font-size: 0.88rem; color: var(--ink-light); line-height: 1.5; }
+  .kv-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+  .kv-table th { background: var(--lapis); color: white; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 14px; text-align: left; }
+  .kv-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .kv-table tr:last-child td { border-bottom: none; }
+  .kv-table tr:nth-child(even) td { background: #fffdfa; }
+  .kv-table td:first-child { font-weight: 600; color: var(--lapis); white-space: nowrap; min-width: 140px; }
+  .callout { border-left: 4px solid var(--terracotta); background: #fff9f2; padding: 14px 18px; margin: 14px 0; border-radius: 0 4px 4px 0; font-size: 0.9rem; color: var(--ink-light); }
+  .callout-label { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); margin-bottom: 5px; }
+  .alert { border-left: 4px solid var(--crimson); background: #fff5f5; padding: 14px 18px; margin: 14px 0; border-radius: 0 4px 4px 0; font-size: 0.9rem; color: var(--ink-light); }
+  .alert-label { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--crimson); margin-bottom: 5px; }
+  .timeline { border-left: 3px solid var(--lapis); padding-left: 22px; margin: 14px 0; }
+  .timeline-item { position: relative; margin-bottom: 14px; font-size: 0.9rem; }
+  .timeline-item::before { content: ''; position: absolute; left: -28px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--lapis); border: 2px solid var(--sand); }
+  .timeline-date { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 500; color: var(--terracotta); margin-bottom: 2px; }
+  .timeline-event { color: var(--ink); }
+  ul.bullet { padding-left: 20px; margin: 10px 0; }
+  ul.bullet li { margin-bottom: 6px; font-size: 0.92rem; color: var(--ink-light); }
+  .qr-section { margin-top: 60px; background: var(--lapis); color: var(--sand); border-radius: 6px; padding: 36px 36px 40px; }
+  .qr-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: #fff; margin-bottom: 6px; }
+  .qr-sub { font-style: italic; color: #ccdcf2; font-size: 0.9rem; margin-bottom: 28px; }
+  .flashcard-deck { position: relative; height: 210px; margin-bottom: 20px; perspective: 1000px; }
+  .flashcard { position: absolute; inset: 0; background: var(--parchment); border-radius: 6px; cursor: pointer; transition: transform 0.6s; transform-style: preserve-3d; border: 2px solid var(--border); color: var(--ink); }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .flashcard-front, .flashcard-back { position: absolute; inset: 0; padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; backface-visibility: hidden; }
+  .flashcard-back { transform: rotateY(180deg); background: var(--gold); border-radius: 4px; border: none; }
+  .fc-label { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 8px; }
+  .flashcard-back .fc-label { color: #fff; }
+  .fc-text { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .flashcard-back .fc-text { color: #fff; font-size: 0.92rem; font-weight: 400; font-family: 'Source Serif 4', serif; }
+  .fc-controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .fc-btn { background: rgba(255,255,255,0.15); border: 1px solid #fff; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em; padding: 8px 18px; border-radius: 4px; cursor: pointer; transition: all 0.2s; }
+  .fc-btn:hover { background: #fff; color: var(--lapis); }
+  .fc-counter { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #ccdcf2; }
+  .back-top { position: fixed; bottom: 28px; right: 28px; background: var(--terracotta); color: #fff; border: none; width: 42px; height: 42px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: opacity 0.2s; z-index: 100; }
+  .back-top:hover { background: var(--terracotta-light); }
+  @media (max-width: 600px) { .hero { padding: 40px 20px 36px; } .container { padding: 0 16px 60px; } .term-grid { grid-template-columns: 1fr; } .qr-section { padding: 24px 20px 28px; } }
+  .anchor { scroll-margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">AACCH Honors Final · Semester 2 Core Focus</div>
+  <h1>Subcontinental <span>India</span></h1>
+  <div class="hero-sub">From Vedic Foundations, Maurya, and Gupta Empires to Mughal Splendor and the Devastating 1947 Partition</div>
+  <div class="hero-mods">
+    <a class="mod-pill" href="#mod1">Mod 1: Religions & Epics</a>
+    <a class="mod-pill" href="#mod2">Mod 2: Maurya & Gupta Imperium</a>
+    <a class="mod-pill" href="#mod3">Mod 3: Mughal Synergy & Decline</a>
+    <a class="mod-pill" href="#mod4">Mod 4: British Raj & Partition</a>
+    <a class="mod-pill" href="#flashcards">⚡ Flashcards</a>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="module anchor" id="mod1">
+    <div class="module-header">
+      <span class="module-num">Module 1</span>
+      <span class="module-title">Religious Frameworks & Deep Epic Literature</span>
+      <span class="module-importance imp-very">Very Important</span>
+    </div>
+
+    <div class="topic open">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-name">Dharma, Moksha, and Sanskrit Epics</span>
+        <span class="topic-toggle">▾</span>
+      </div>
+      <div class="topic-body">
+        <div class="term-grid">
+          <div class="term-card"><div class="term-name">Dharma</div><div class="term-def">Central Sanskrit moral law and duty dictating honest pursuit of material gain and familial responsibility.</div></div>
+          <div class="term-card"><div class="term-name">Moksha</div><div class="term-def">The ultimate release of the immortal atman from the mortal cycle of life and wheel of rebirth (Samsara).</div></div>
+          <div class="term-card"><div class="term-name">Mahabharata</div><div class="term-def">The ancient world's longest epic poem, depicting massive dynastic civil war struggles.</div></div>
+          <div class="term-card"><div class="term-name">Ramayana</div><div class="term-def">Sanskrit epic tracing King Ram's journey to rescue his wife and defeat cosmic evil to restore goodness.</div></div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-label">The Wisdom of the Bhagavad Gita</div>
+          A core section of the Mahabharata focusing on the hero Arjuna's hesitation to kill his kin in battle. The god Krishna instructs him that the physical body is merely a temporary vessel, whereas the soul is eternal. Fulfilling your structural warrior caste duty aligns directly with your Dharma and leads to Moksha.
+        </div>
+
+        <div class="alert">
+          <div class="alert-label">The Buddhist Counter-Path</div>
+          Buddhism bypasses caste stratification by focusing on the <strong>Four Noble Truths</strong>, achieving absolute cessation of desire by diligently tracing the <strong>Eightfold Path</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="module anchor" id="mod2">
+    <div class="module-header">
+      <span class="module-num">Module 2</span>
+      <span class="module-title">The Classical Empires: Maurya & Gupta</span>
+      <span class="module-importance imp-important">Imperial Continuum</span>
+    </div>
+
+    <div class="topic">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-name">Bureaucracy, Espionage, and Ashoka's Dhamma</span>
+        <span class="topic-toggle">▾</span>
+      </div>
+      <div class="topic-body">
+        <p>Classical statecraft successfully brought vast local principalities under unified administrative frameworks:</p>
+        
+        <table class="kv-table">
+          <thead>
+            <tr><th>Empire</th><th>Administrative Strategy & Achievements</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mauryan Empire</td><td>Founded by Chandragupta in 322 BCE after Alexander's invasion disrupted local kings. Adapted Persian bureaucratic provincial division and taxation models, guided by Kautilya's realpolitik text on using propaganda and subversion.</td></tr>
+            <tr><td>Ashoka's Reign</td><td>Chandragupta's grandson; embraced Buddhism following remorse over the bloody Kalinga war. Carved royal edicts on stone pillars across India promoting non-violence and social tolerance.</td></tr>
+            <tr><td>Gupta Empire</td><td>The Golden Age of Indian science, calculating the solar year and pioneering mathematical zero notation, ruling through decentralized local alliances.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="module anchor" id="mod3">
+    <div class="module-header">
+      <span class="module-num">Module 3</span>
+      <span class="module-title">The Mughal Hegemony & Islamic Integration</span>
+      <span class="module-importance imp-important">Cultural Synthesis</span>
+    </div>
+
+    <div class="topic">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-name">Akbar's Syncretism vs Aurangzeb's Fractures</span>
+        <span class="topic-toggle">▾</span>
+      </div>
+      <div class="topic-body">
+        <p>The Mughal Empire successfully unified the subcontinent by managing complex religious dynamics:</p>
+        <ul class="bullet">
+          <li><strong>Akbar the Great:</strong> Enacted absolute religious tolerance, abolished the discriminatory jizya tax on non-Muslims, integrated Hindu Rajput elites into top military posts, and sponsored syncretic cultural dialogues.</li>
+          <li><strong>Aurangzeb's Intolerance:</strong> Reversed Akbar's policies by destroying prominent temples, reimposing the jizya tax, and exhausting state funds on endless military campaigns, severely fracturing imperial stability.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="module anchor" id="mod4">
+    <div class="module-header">
+      <span class="module-num">Module 4</span>
+      <span class="module-title">The British Raj & The Trauma of Partition</span>
+      <span class="module-importance imp-very">High Exam Priority</span>
+    </div>
+
+    <div class="topic">
+      <div class="topic-header" onclick="toggle(this)">
+        <span class="topic-name">The Sepoy Mutiny to the 1947 Fracture</span>
+        <span class="topic-toggle">▾</span>
+      </div>
+      <div class="topic-body">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">1857</div>
+            <div class="timeline-event"><strong>Sepoy Rebellion:</strong> Indian soldiers revolt against East India Company rule over greased rifle cartridges, causing the British Crown to take direct colonial control (The Raj).</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">1947</div>
+            <div class="timeline-event"><strong>The Partition:</strong> British rule ends with a hasty division of the subcontinent into secular India and Islamic Pakistan, triggering massive refugee migrations and sectarian violence.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qr-section anchor" id="flashcards">
+    <h3 class="qr-title">⚡ Interactive India Flashcards</h3>
+    <div class="qr-sub">Test your knowledge on subcontinental history.</div>
+    
+    <div class="flashcard-deck">
+      <div class="flashcard" id="card" onclick="flipCard()">
+        <div class="flashcard-front">
+          <div class="fc-label">Question</div>
+          <div class="fc-text" id="question-text">Loading question...</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="fc-label">Correct Answer</div>
+          <div class="fc-text" id="answer-text">Loading answer...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-controls">
+      <button class="fc-btn" onclick="prevCard()">◀ Previous</button>
+      <button class="fc-btn" onclick="nextCard()">Next Card ▶</button>
+      <span class="fc-counter" id="counter-text">1 / 4</span>
+    </div>
+  </div>
+
+</div>
+
+<button class="back-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">▲</button>
+
+<script>
+  function toggle(element) { element.parentElement.classList.toggle('open'); }
+
+  const flashcards = [
+    { q: "What advice does Krishna give Arjuna in the Bhagavad Gita regarding killing his relatives in battle?", a: "He teaches that the soul is eternal and temporary vessels are unimportant; fulfilling your caste duty as a warrior is how you honor dharma and reach moksha." },
+    { q: "How did Chandragupta Maurya successfully organize his newly unified state?", a: "He applied lessons from Persian rule, divided the territory into provinces under loyal governors, and built a centralized tax bureaucracy." },
+    { q: "What strategic advice did Kautilya offer in his political teachings to Mauryan rulers?", a: "He urged rulers to systematically utilize propaganda and aggressively attack vulnerable neighbors when they faced internal trouble." },
+    { q: "What immediate geopolitical catastrophe followed the end of British colonial rule in 1947?", a: "The partition of the subcontinent into India and Pakistan, sparking massive refugee mass flights and sectarian blood baths across new borders." }
+  ];
+
+  let currentIndex = 0;
+  const cardEl = document.getElementById('card');
+  const qText = document.getElementById('question-text');
+  const aText = document.getElementById('answer-text');
+  const counterText = document.getElementById('counter-text');
+
+  function updateCard() {
+    cardEl.classList.remove('flipped');
+    setTimeout(() => {
+      qText.innerText = flashcards[currentIndex].q;
+      aText.innerText = flashcards[currentIndex].a;
+      counterText.innerText = `${currentIndex + 1} / ${flashcards.length}`;
+    }, 150);
+  }
+
+  function flipCard() { cardEl.classList.toggle('flipped'); }
+  function nextCard() { currentIndex = (currentIndex + 1) % flashcards.length; updateCard(); }
+  function prevCard() { currentIndex = (currentIndex - 1 + flashcards.length) % flashcards.length; updateCard(); }
+
+  updateCard();
+</script>
+</body>
+</html>
